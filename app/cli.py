@@ -265,6 +265,21 @@ def main() -> None:
     backtest_parser.add_argument("--end", required=True, help="End date (YYYY-MM-DD)")
     backtest_parser.set_defaults(func=lambda args: _cmd_backtest(args))
 
+    # optimize command
+    opt_parser = subparsers.add_parser("optimize", help="Optimize strategy hyperparameters")
+    opt_parser.add_argument("ticker", help="Ticker symbol")
+    opt_parser.add_argument("--start", required=True, help="Start date (YYYY-MM-DD)")
+    opt_parser.add_argument("--end", required=True, help="End date (YYYY-MM-DD)")
+    opt_parser.add_argument("--method", choices=["grid", "random"], default="grid",
+                            help="Search method: grid (exhaustive) or random (sampled)")
+    opt_parser.add_argument("--objective", choices=["sharpe", "pnl", "win_rate", "composite"],
+                            default="composite", help="Optimization objective function")
+    opt_parser.add_argument("--samples", type=int, default=50,
+                            help="Number of random samples (only for --method random)")
+    opt_parser.add_argument("--seed", type=int, default=None,
+                            help="Random seed for reproducibility")
+    opt_parser.set_defaults(func=lambda args: _cmd_optimize(args))
+
     args = parser.parse_args()
     if args.command is None:
         parser.print_help()
@@ -280,6 +295,28 @@ def _cmd_backtest(args) -> None:
     print(f"Backtesting {args.ticker} from {args.start} to {args.end}...")
     results = simulate_wheel(args.ticker, args.start, args.end, STRATEGY)
     report = generate_report(results)
+    print(report)
+
+
+def _cmd_optimize(args) -> None:
+    """Run hyperparameter optimization."""
+    from simulator.optimizer import optimize, format_optimization_report
+
+    print(f"Optimizing {args.ticker} from {args.start} to {args.end}...")
+    print(f"  Method: {args.method}  |  Objective: {args.objective}")
+    if args.method == "random":
+        print(f"  Samples: {args.samples}  |  Seed: {args.seed}")
+
+    result = optimize(
+        ticker=args.ticker,
+        start_date=args.start,
+        end_date=args.end,
+        method=args.method,
+        objective=args.objective,
+        n_samples=args.samples,
+        seed=args.seed,
+    )
+    report = format_optimization_report(result)
     print(report)
 
 
