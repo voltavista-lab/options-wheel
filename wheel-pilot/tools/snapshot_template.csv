@@ -1,21 +1,33 @@
-# wheel-pilot snapshot template
-# Fill this in after transcribing your broker screenshot.
-# Then run: python tools/import_snapshot.py tools/my_snapshot.csv
+# wheel-pilot screenshot snapshot template
+# Fill this in after transcribing your broker screenshot, then run:
+#   python tools/import_snapshot.py tools/my_snapshot.csv --dry-run
+#   python tools/import_snapshot.py tools/my_snapshot.csv
 #
-# RULES:
-#   option_type : put | call | shares
-#   contracts   : NEGATIVE for short options (e.g. -2), POSITIVE for share count (e.g. 100)
-#   strike      : leave blank for shares
-#   expiry      : YYYY-MM-DD  (or MM/DD/YYYY — auto-converted)
-#   entry_date  : YYYY-MM-DD
-#   entry_premium: per-share premium (e.g. 0.35 means $35/contract). 0 for shares.
+# REQUIRED columns:
+#   ticker       : e.g. PFE, NU, F
+#   option_type  : put | call | shares
+#   strike       : numeric, blank for shares
+#   expiry       : the expiration date shown by your broker (any format)
+#   contracts    : NEGATIVE for short options (-2), POSITIVE for share count (115)
 #
-ticker,option_type,strike,expiry,contracts,entry_premium,entry_date
-PFE,shares,,,196.3628,0,2024-01-15
-PFE,call,28.00,2025-05-16,-1,2.56,2025-03-28
-F,shares,,,115,0,2024-06-10
-F,put,10.50,2025-04-25,-4,0.27,2025-03-10
-T,shares,,,6.9908,0,2024-11-20
-NU,put,13.50,2025-05-02,-2,0.415,2025-03-15
-NU,put,13.00,2025-05-09,-2,0.30,2025-03-20
-NU,put,12.00,2025-04-18,-6,0.178,2025-03-01
+# RECOMMENDED columns (used to back-calculate entry_premium):
+#   mark         : current option price shown by broker (e.g. 0.38)
+#   pnl          : unrealized P&L in dollars (e.g. 44.00 or -24.49)
+#                  Parentheses for negatives are fine: (24.49)
+#
+# OPTIONAL (kept as-is in positions.csv, refreshed by main.py anyway):
+#   delta        : current delta
+#   iv           : current implied volatility
+#
+# NOTE: entry_premium is back-calculated as:  mark + pnl / (n_contracts × 100)
+#       If pnl is blank, entry_premium = mark (fresh baseline — signals still work)
+#
+ticker,option_type,strike,expiry,contracts,mark,pnl,delta,iv
+PFE,shares,,,196.3628,0,,1.0,
+PFE,call,28.00,2025-05-16,-1,1.13,114.73,-0.22,0.31
+F,shares,,,115,0,,1.0,
+F,put,10.50,2025-04-25,-4,0.16,44.00,-0.18,0.38
+T,shares,,,6.9908,0,,1.0,
+NU,put,13.50,2025-05-02,-2,0.385,6.00,-0.31,0.55
+NU,put,13.00,2025-05-09,-2,0.30,0.00,-0.42,0.58
+NU,put,12.00,2025-04-18,-6,0.218,-24.49,-0.61,0.62
