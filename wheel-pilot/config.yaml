@@ -1,0 +1,35 @@
+account_size_usd: 10000
+max_allocation_per_ticker: 0.20
+max_contracts_per_ticker: 6
+dte_target: 45
+dte_exit_early: 21
+delta_target: 0.25
+delta_max: 0.28
+delta_roll_trigger: 0.50
+profit_target_pct: 0.50
+max_loss_multiplier: 2.0
+min_premium_usd: 0.15
+iv_rank_wait_threshold: 0.30
+iv_rank_standard_threshold: 0.50
+iv_rank_aggressive_threshold: 0.70
+iv_hv_ratio_min: 1.10
+kelly_fraction: 0.25
+vol_scaling: true
+watchlist:
+  - PFE
+  - F
+  - NU
+  - T
+  - INTC
+  - SOFI
+data_provider: yfinance
+cache_db: data/cache/wheel.db
+positions_file: positions.csv
+notify:
+  email: false
+  telegram: false
+  report_format: markdown
+backtest:
+  start_date: "2022-01-01"
+  end_date: "2024-12-31"
+  commission_per_contract: 1.00

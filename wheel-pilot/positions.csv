@@ -1,0 +1,9 @@
+position_id,ticker,option_type,strike,expiry,contracts,entry_premium,entry_date,current_premium,current_delta,current_iv,dte,unrealized_pnl,status
+PFE_SHARES,PFE,shares,,,196.3628,0.0,2024-01-15,0.0,1.0,0.0,0,202.7,open
+PFE_CC_MAY,PFE,call,28.0,2025-05-16,-1.0,2.56,2025-03-28,1.13,-0.22,0.31,35,114.73,open
+F_SHARES,F,shares,,,115.0,0.0,2024-06-10,0.0,1.0,0.0,0,41.69,open
+F_PUT_APR,F,put,10.5,2025-04-25,-4.0,0.27,2025-03-10,0.16,-0.18,0.38,14,44.0,open
+T_SHARES,T,shares,,,6.9908,0.0,2024-11-20,0.0,1.0,0.0,0,8.22,open
+NU_13P5_MAY,NU,put,13.5,2025-05-02,-2.0,0.415,2025-03-15,0.385,-0.31,0.55,21,6.0,open
+NU_13P_MAY,NU,put,13.0,2025-05-09,-2.0,0.3,2025-03-20,0.3,-0.42,0.58,28,0.0,open
+NU_12P_APR,NU,put,12.0,2025-04-18,-6.0,0.178,2025-03-01,0.218,-0.61,0.62,7,-24.49,open
